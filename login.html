@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - NDMARK</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #5e72e4;
+      --secondary-color: #825ee4;
+      --dark-color: #1a1a2e;
+      --light-color: #f8f9fa;
+      --border-color: #e0e0e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .login-box {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .login-form-section {
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-image-section {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      padding: 50px 40px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .login-image-section i {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .login-image-section h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .login-image-section p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .login-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark-color);
+      margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 30px;
+    }
+
+    .form-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .tab-button {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #999;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .tab-button.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--dark-color);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(94, 114, 228, 0.1);
+    }
+
+    .form-content {
+      display: none;
+    }
+
+    .form-content.active {
+      display: block;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .form-footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .form-footer a:hover {
+      opacity: 0.7;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 15px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(94, 114, 228, 0.3);
+    }
+
+    .signup-link {
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .signup-link a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    @media (max-width: 768px) {
+      .login-box {
+        grid-template-columns: 1fr;
+      }
+
+      .login-image-section {
+        display: none;
+      }
+
+      .login-form-section {
+        padding: 40px 25px;
+      }
+
+      .login-title {
+        font-size: 24px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .navbar-links a {
+        margin-left: 15px;
+      }
+    }
+
+    .error-message {
+      background: #fee;
+      color: #c00;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      display: none;
+      border-left: 4px solid #c00;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .success-message {
+      background: #efe;
+      color: #0a0;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      display: none;
+      border-left: 4px solid #0a0;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .social-login {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--dark-color);
+    }
+
+    .social-btn:hover {
+      background: var(--light-color);
+      border-color: var(--primary-color);
+    }
+
+    .divider {
+      text-align: center;
+      margin: 20px 0;
+      position: relative;
+      color: #999;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .divider span {
+      background: white;
+      padding: 0 10px;
+      position: relative;
+      font-size: 12px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .login-box {
+        grid-template-columns: 1fr;
+      }
+
+      .login-image-section {
+        display: none;
+      }
+
+      .login-form-section {
+        padding: 40px 35px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-menu {
+        display: none;
+      }
+
+      .navbar-toggle {
+        display: block;
+      }
+
+      .login-container {
+        padding: 30px 15px;
+      }
+
+      .login-box {
+        border-radius: 10px;
+      }
+
+      .login-form-section {
+        padding: 30px 25px;
+      }
+
+      .login-title {
+        font-size: 24px;
+      }
+
+      .login-subtitle {
+        font-size: 13px;
+      }
+
+      .form-tabs {
+        margin-bottom: 20px;
+      }
+
+      .tab-button {
+        font-size: 14px;
+      }
+
+      .form-group input {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+
+      .form-group label {
+        font-size: 13px;
+      }
+
+      .submit-btn {
+        padding: 11px;
+        font-size: 15px;
+      }
+
+      .social-login {
+        gap: 8px;
+      }
+
+      .social-btn {
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .signup-link {
+        font-size: 13px;
+      }
+
+      .footer-links a {
+        margin: 0 10px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+      }
+
+      .navbar-auth {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .btn-cart,
+      .btn-login {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+
+      .login-container {
+        padding: 20px 10px;
+      }
+
+      .login-box {
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .login-form-section {
+        padding: 25px 18px;
+      }
+
+      .login-title {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+
+      .login-subtitle {
+        font-size: 12px;
+        margin-bottom: 20px;
+      }
+
+      .form-tabs {
+        margin-bottom: 18px;
+        gap: 0;
+      }
+
+      .tab-button {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .form-group input {
+        padding: 9px 10px;
+        font-size: 13px;
+        border-radius: 6px;
+      }
+
+      .form-footer {
+        font-size: 12px;
+        margin-bottom: 15px;
+      }
+
+      .checkbox-group {
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .submit-btn {
+        padding: 10px;
+        font-size: 14px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+      }
+
+      .divider {
+        margin: 15px 0;
+      }
+
+      .divider span {
+        padding: 0 8px;
+        font-size: 11px;
+      }
+
+      .social-login {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .social-btn {
+        padding: 8px;
+        gap: 5px;
+        font-size: 11px;
+      }
+
+      .signup-link {
+        font-size: 12px;
+      }
+
+      .signup-link a {
+        font-size: 12px;
+      }
+
+      .footer {
+        padding: 20px 15px;
+        font-size: 12px;
+      }
+
+      .footer-links a {
+        margin: 0 8px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar-container {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .navbar-brand {
+        font-size: 16px;
+      }
+
+      .navbar-auth {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .btn-cart {
+        flex: 1;
+        font-size: 10px;
+      }
+
+      .btn-login {
+        flex: 1;
+        font-size: 10px;
+        padding: 7px 10px;
+      }
+
+      .login-container {
+        padding: 15px 8px;
+        min-height: calc(100vh - 100px);
+      }
+
+      .login-box {
+        border-radius: 6px;
+        width: 100%;
+      }
+
+      .login-form-section {
+        padding: 20px 15px;
+      }
+
+      .login-title {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+
+      .login-subtitle {
+        font-size: 11px;
+        margin-bottom: 18px;
+      }
+
+      .form-tabs {
+        margin-bottom: 15px;
+      }
+
+      .tab-button {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .form-group {
+        margin-bottom: 12px;
+      }
+
+      .form-group label {
+        font-size: 11px;
+        margin-bottom: 5px;
+      }
+
+      .form-group input {
+        padding: 8px 9px;
+        font-size: 13px;
+      }
+
+      .form-footer {
+        font-size: 11px;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .checkbox-group {
+        gap: 5px;
+        font-size: 11px;
+      }
+
+      .submit-btn {
+        padding: 9px;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .divider {
+        margin: 12px 0;
+      }
+
+      .divider span {
+        padding: 0 6px;
+        font-size: 10px;
+      }
+
+      .social-login {
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .social-btn {
+        padding: 7px 6px;
+        gap: 4px;
+        font-size: 10px;
+      }
+
+      .social-btn i {
+        font-size: 14px;
+      }
+
+      .signup-link {
+        font-size: 11px;
+      }
+
+      .footer {
+        padding: 15px 10px;
+        font-size: 11px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .footer-links a {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        ND<span>MARK</span>
+      </div>
+
+      <ul class="navbar-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="abonnement.html">Abonnements</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="navbar-menu-auth">
+          <button class="btn-cart-mobile" style="background-color: transparent; color: var(--primary-color); width: 100%; text-align: left; padding: 12px 20px;">
+            <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+          </button>
+        </li>
+        <li class="navbar-menu-auth">
+          <a href="login.html" class="btn-login-mobile" style="display: block; padding: 12px 20px; background: var(--primary-color); color: white; border-radius: 8px; text-align: center; font-weight: 600;">Se connecter</a>
+        </li>
+      </ul>
+
+      <div class="navbar-auth">
+        <button class="btn-cart" style="background-color: transparent; color: var(--primary-color); position: relative;">
+          <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+        </button>
+        <a href="login.html" class="btn-login btn-primary">Se connecter</a>
+        <div class="user-menu" style="display: none;">
+          <div class="user-avatar"></div>
+          <div class="dropdown-menu">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#downloads">Mes téléchargements</a>
+            <a href="#subscription">Mon abonnement</a>
+            <a class="btn-logout" style="color: var(--danger-color);">Déconnexion</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="navbar-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- ==================== LOGIN CONTAINER ==================== -->
+  <div class="login-container">
+    <div class="login-box">
+      <!-- Left Section: Image -->
+      <div class="login-image-section">
+        <i class="fas fa-rocket"></i>
+        <h2>Bienvenue!</h2>
+        <p>Rejoignez NDMARK et accédez à des milliers de produits numériques de qualité. Des designs, des templates, des plugins et bien plus encore!</p>
+      </div>
+
+      <!-- Right Section: Form -->
+      <div class="login-form-section">
+        <div class="login-title">Se connecter</div>
+        <div class="login-subtitle">Accédez à votre compte</div>
+
+        <!-- Error/Success Messages -->
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- Tabs -->
+        <div class="form-tabs">
+          <button class="tab-button active" onclick="switchTab('login')">
+            <i class="fas fa-sign-in-alt"></i> Connexion
+          </button>
+          <button class="tab-button" onclick="switchTab('register')">
+            <i class="fas fa-user-plus"></i> Inscription
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="form-content active">
+          <div class="form-group">
+            <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="loginEmail" placeholder="votre@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword"><i class="fas fa-lock"></i> Mot de passe</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-footer">
+            <label class="checkbox-group">
+              <input type="checkbox" id="rememberMe">
+              <span>Se souvenir de moi</span>
+            </label>
+            <a href="#"><i class="fas fa-redo"></i> Mot de passe oublié?</a>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-sign-in-alt"></i> Se connecter
+          </button>
+
+          <div class="divider">
+            <span>ou</span>
+          </div>
+
+          <div class="social-login">
+            <button type="button" class="social-btn">
+              <i class="fab fa-google"></i> Google
+            </button>
+            <button type="button" class="social-btn">
+              <i class="fab fa-facebook"></i> Facebook
+            </button>
+          </div>
+
+          <div class="signup-link">
+            Pas encore de compte? <a onclick="switchTab('register')">S'inscrire ici</a>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="form-content">
+          <div class="form-group">
+            <label for="registerUsername"><i class="fas fa-user"></i> Nom d'utilisateur</label>
+            <input type="text" id="registerUsername" placeholder="Votre nom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="registerEmail" placeholder="votre@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword"><i class="fas fa-lock"></i> Mot de passe</label>
+            <input type="password" id="registerPassword" placeholder="Minimum 6 caractères" required>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPasswordConfirm"><i class="fas fa-lock"></i> Confirmer le mot de passe</label>
+            <input type="password" id="registerPasswordConfirm" placeholder="Confirmez le mot de passe" required>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-group">
+              <input type="checkbox" id="agreeTerms" required>
+              <span>J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-user-plus"></i> S'inscrire
+          </button>
+
+          <div class="divider">
+            <span>ou</span>
+          </div>
+
+          <div class="social-login">
+            <button type="button" class="social-btn">
+              <i class="fab fa-google"></i> Google
+            </button>
+            <button type="button" class="social-btn">
+              <i class="fab fa-facebook"></i> Facebook
+            </button>
+          </div>
+
+          <div class="signup-link">
+            Vous avez déjà un compte? <a onclick="switchTab('login')">Se connecter ici</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>À Propos</h3>
+                <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">
+                    NDMARK est votre marketplace de confiance pour les produits numériques de qualité.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Produits</h3>
+                <ul>
+                    <li><a href="products.html?category=wordpress">WordPress</a></li>
+                    <li><a href="products.html?category=html">Templates HTML</a></li>
+                    <li><a href="products.html?category=react">React</a></li>
+                    <li><a href="products.html?category=graphics">Graphics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Pages</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Produits</a></li>
+                    <li><a href="abonnement.html">Abonnements</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p style="font-size: 14px; margin-bottom: 15px; color: #a0aec0;">
+                    Recevez nos meilleures offres
+                </p>
+                <div class="footer-newsletter">
+                    <input type="email" placeholder="Votre email" required>
+                    <button>S'abonner</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 NDMARK. Tous droits réservés.</p>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Switch between tabs
+    function switchTab(tab) {
+      // Remove active class from all buttons and forms
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.form-content').forEach(form => form.classList.remove('active'));
+
+      // Add active class to selected tab
+      if (tab === 'login') {
+        document.querySelectorAll('.tab-button')[0].classList.add('active');
+        document.getElementById('loginForm').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab-button')[1].classList.add('active');
+        document.getElementById('registerForm').classList.add('active');
+      }
+
+      // Clear messages
+      clearMessages();
+    }
+
+    // Show error message
+    function showError(message) {
+      const errorEl = document.getElementById('errorMessage');
+      errorEl.textContent = message;
+      errorEl.classList.add('show');
+      setTimeout(() => errorEl.classList.remove('show'), 5000);
+    }
+
+    // Show success message
+    function showSuccess(message) {
+      const successEl = document.getElementById('successMessage');
+      successEl.textContent = message;
+      successEl.classList.add('show');
+      setTimeout(() => successEl.classList.remove('show'), 5000);
+    }
+
+    // Clear messages
+    function clearMessages() {
+      document.getElementById('errorMessage').classList.remove('show');
+      document.getElementById('successMessage').classList.remove('show');
+    }
+
+    // Handle Login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      if (!email || !password) {
+        showError('Veuillez remplir tous les champs');
+        return;
+      }
+
+      // Get users from localStorage
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        showSuccess('Connexion réussie! Redirection...');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+      } else {
+        showError('Email ou mot de passe incorrect');
+      }
+
+      // Reset form
+      this.reset();
+    });
+
+    // Handle Register
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('registerUsername').value;
+      const email = document.getElementById('registerEmail').value;
+      const password = document.getElementById('registerPassword').value;
+      const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+
+      // Validation
+      if (!username || !email || !password || !passwordConfirm) {
+        showError('Veuillez remplir tous les champs');
+        return;
+      }
+
+      if (password.length < 6) {
+        showError('Le mot de passe doit contenir au moins 6 caractères');
+        return;
+      }
+
+      if (password !== passwordConfirm) {
+        showError('Les mots de passe ne correspondent pas');
+        return;
+      }
+
+      if (!agreeTerms) {
+        showError('Vous devez accepter les conditions d\'utilisation');
+        return;
+      }
+
+      // Get existing users
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+      // Check if email already exists
+      if (users.find(u => u.email === email)) {
+        showError('Cet email est déjà utilisé');
+        return;
+      }
+
+      // Create new user
+      const newUser = {
+        id: Date.now(),
+        username,
+        email,
+        password,
+        createdAt: new Date().toISOString(),
+        downloads: [],
+        subscription: null,
+      };
+
+      // Save user
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+      showSuccess('Inscription réussie! Redirection...');
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1500);
+
+      // Reset form
+      this.reset();
+    });
+
+    // Social login placeholder
+    document.querySelectorAll('.social-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        showError('Les connexions sociales seront disponibles bientôt');
+      });
+    });
+  </script>
+</body>
+</html>

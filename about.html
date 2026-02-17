@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À Propos - NDMARK</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        ND<span>MARK</span>
+      </div>
+
+      <ul class="navbar-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="abonnement.html">Abonnements</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="navbar-menu-auth">
+          <button class="btn-cart-mobile" style="background-color: transparent; color: var(--primary-color); width: 100%; text-align: left; padding: 12px 20px;">
+            <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+          </button>
+        </li>
+        <li class="navbar-menu-auth">
+          <a href="login.html" class="btn-login-mobile" style="display: block; padding: 12px 20px; background: var(--primary-color); color: white; border-radius: 8px; text-align: center; font-weight: 600;">Se connecter</a>
+        </li>
+      </ul>
+
+      <div class="navbar-auth">
+        <button class="btn-cart" style="background-color: transparent; color: var(--primary-color); position: relative;">
+          <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+        </button>
+        <a href="login.html" class="btn-login btn-primary">Se connecter</a>
+        <div class="user-menu" style="display: none;">
+          <div class="user-avatar"></div>
+          <div class="dropdown-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#downloads">Mes téléchargements</a>
+            <a href="dashboard.html#subscription">Mon abonnement</a>
+            <a class="btn-logout" style="color: var(--danger-color); cursor: pointer;">Déconnexion</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="navbar-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" style="padding: 60px 0;">
+    <div class="container">
+      <h1 class="hero-title">À Propos de NDMARK</h1>
+      <p class="hero-subtitle">
+        Nous sommes passionnés par la fourniture des meilleurs produits numériques
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section class="section about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-image"><i class="fas fa-mobile-alt"></i><i class="fas fa-laptop"></i><i class="fas fa-palette"></i></div>
+        <div>
+          <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 20px; color: var(--dark-color);">
+            Qui sommes-nous?
+          </h2>
+          <p>
+            NDMARK est une plateforme pionnière dans le commerce des produits numériques en Afrique. Fondée en 2020, notre mission est simple: permettre aux créateurs et développeurs de vendre leurs produits facilement, et aux clients d'accéder à des ressources de qualité à des prix abordables.
+          </p>
+          <p style="margin-top: 15px;">
+            Avec plus de 50,000 utilisateurs actifs et 100,000+ produits disponibles, NDMARK s'est établi comme le leader du marché dans la région.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION & VALUES ==================== -->
+  <section class="section" style="background-color: var(--light-color);">
+    <div class="container">
+      <h2 class="section-title" style="text-align: center;">Notre Mission & Valeurs</h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 50px;">
+        <div>
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--primary-color);">
+            <i class="fas fa-bullseye"></i> Notre Mission
+          </h3>
+          <p style="color: var(--text-light); line-height: 1.8;">
+            Créer un écosystème numérique global où créateurs et consommateurs peuvent prospérer ensemble, en fournissant des outils, des ressources et une plateforme sécurisée.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--secondary-color);">
+            <i class="fas fa-star"></i> Qualité
+          </h3>
+          <p style="color: var(--text-light); line-height: 1.8;">
+            Chaque produit est soigneusement sélectionné et testé pour garantir qu'il répond à nos normes élevées de qualité et de performance.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--primary-color);">
+            <i class="fas fa-handshake"></i> Transparence
+          </h3>
+          <p style="color: var(--text-light); line-height: 1.8;">
+            Nous croyons à la transparence totale dans nos transactions, tarifs et politiques. Aucune charge cachée, aucune surprise.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--secondary-color);">
+            <i class="fas fa-globe"></i> Accessibilité
+          </h3>
+          <p style="color: var(--text-light); line-height: 1.8;">
+            Nous faisons nos produits numériques accessibles aux personnes du monde entier, avec des prix adaptés à chaque marché.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--primary-color);">
+            <i class="fas fa-shield-alt"></i> Confiance
+          </h3>
+          <p style="color: var(--text-light); line-height: 1.8;">
+            Vos données et vos paiements sont sécurisés avec les technologies de chiffrement les plus récentes.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--secondary-color);">
+            <i class="fas fa-lightbulb"></i> Innovation
+          </h3>
+          <p style="color: var(--text-light); line-height: 1.8;">
+            Nous innovons continuellement pour offrir une meilleure expérience à nos utilisateurs avec les dernières technologies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SUPPORT CLIENT ==================== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="text-align: center;">Support Client 24/7</h2>
+      <p class="section-subtitle" style="text-align: center;">
+        Notre équipe de support est toujours disponible pour vous aider
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px;">
+        <div style="text-align: center; padding: 30px; background-color: white; border-radius: var(--border-radius); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);">
+          <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-comment-dots"></i></div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Chat en Direct</h3>
+          <p style="color: var(--text-light); font-size: 14px; margin-bottom: 15px;">
+            Parlez avec notre équipe en temps réel
+          </p>
+          <button class="btn-primary">Démarrer la discussion</button>
+        </div>
+
+        <div style="text-align: center; padding: 30px; background-color: white; border-radius: var(--border-radius); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);">
+          <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-envelope"></i></div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Email</h3>
+          <p style="color: var(--text-light); font-size: 14px; margin-bottom: 15px;">
+            support@ndmark.com
+          </p>
+          <button class="btn-primary">Envoyer un email</button>
+        </div>
+
+        <div style="text-align: center; padding: 30px; background-color: white; border-radius: var(--border-radius); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);">
+          <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-phone"></i></div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Téléphone</h3>
+          <p style="color: var(--text-light); font-size: 14px; margin-bottom: 15px;">
+            +225 XX XX XX XX
+          </p>
+          <button class="btn-primary">Appeler maintenant</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center;">
+        <div>
+          <div style="font-size: 48px; font-weight: 700; margin-bottom: 10px;">50K+</div>
+          <p style="font-size: 16px;">Utilisateurs actifs</p>
+        </div>
+        <div>
+          <div style="font-size: 48px; font-weight: 700; margin-bottom: 10px;">100K+</div>
+          <p style="font-size: 16px;">Produits disponibles</p>
+        </div>
+        <div>
+          <div style="font-size: 48px; font-weight: 700; margin-bottom: 10px;">500K+</div>
+          <p style="font-size: 16px;">Téléchargements</p>
+        </div>
+        <div>
+          <div style="font-size: 48px; font-weight: 700; margin-bottom: 10px;">150+</div>
+          <p style="font-size: 16px;">Pays couverts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÉQUIPE ==================== -->
+  <section class="section" style="background-color: var(--light-color);">
+    <div class="container">
+      <h2 class="section-title" style="text-align: center;">Notre Équipe</h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px;">
+        <div style="text-align: center;">
+          <div style="width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;"><i class="fas fa-user-tie"></i></div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">Jean Dupont</h3>
+          <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">CEO & Fondateur</p>
+          <p style="color: var(--text-light); font-size: 14px;">Entrepreneur passionné avec 10+ ans d'expérience</p>
+        </div>
+
+        <div style="text-align: center;">
+          <div style="width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;"><i class="fas fa-woman"></i></div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">Marie Toure</h3>
+          <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">CTO</p>
+          <p style="color: var(--text-light); font-size: 14px;">Expert en technologie et innovation digitale</p>
+        </div>
+
+        <div style="text-align: center;">
+          <div style="width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;"><i class="fas fa-user"></i></div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">Ahmed Diallo</h3>
+          <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">Head of Support</p>
+          <p style="color: var(--text-light); font-size: 14px;">Dédié à l'excellence du service client</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À Propos</h3>
+          <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">
+            NDMARK est votre marketplace de confiance pour les produits numériques de qualité.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Produits</h3>
+          <ul>
+            <li><a href="products.html?category=wordpress">WordPress</a></li>
+            <li><a href="products.html?category=html">Templates HTML</a></li>
+            <li><a href="products.html?category=react">React</a></li>
+            <li><a href="products.html?category=graphics">Graphics</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="products.html">Produits</a></li>
+            <li><a href="abonnement.html">Abonnements</a></li>
+            <li><a href="about.html">À propos</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 14px; margin-bottom: 15px; color: #a0aec0;">
+            Recevez nos meilleures offres
+          </p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Votre email" required>
+            <button>S'abonner</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NDMARK. Tous droits réservés.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PANIER ==================== -->
+  <div class="modal cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Mon Panier</h2>
+        <button class="modal-close">✕</button>
+      </div>
+
+      <div class="cart-empty">
+        <div class="cart-empty-icon"><i class="fas fa-shopping-cart"></i></div>
+        <p>Votre panier est vide</p>
+      </div>
+
+      <ul class="cart-items-list" style="display: none;"></ul>
+
+      <div class="cart-total" style="display: none;">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-price">0 CFA</span>
+      </div>
+
+      <div class="modal-footer" style="display: none;">
+        <button class="btn-outline">Continuer vos achats</button>
+        <button class="btn-primary btn-checkout">Passer la commande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL AUTHENTIFICATION ==================== -->
+  <div class="modal auth-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Se connecter</h2>
+        <button class="modal-close">✕</button>
+      </div>
+      <form class="auth-form"></form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

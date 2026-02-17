@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - NDMARK</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        ND<span>MARK</span>
+      </div>
+
+      <ul class="navbar-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="abonnement.html">Abonnements</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="navbar-menu-auth">
+          <button class="btn-cart-mobile" style="background-color: transparent; color: var(--primary-color); width: 100%; text-align: left; padding: 12px 20px;">
+            <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+          </button>
+        </li>
+        <li class="navbar-menu-auth">
+          <a href="login.html" class="btn-login-mobile" style="display: block; padding: 12px 20px; background: var(--primary-color); color: white; border-radius: 8px; text-align: center; font-weight: 600;">Se connecter</a>
+        </li>
+      </ul>
+
+      <div class="navbar-auth">
+        <button class="btn-cart" style="background-color: transparent; color: var(--primary-color); position: relative;">
+          <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+        </button>
+        <button class="btn-login btn-primary" style="display: none;">Se connecter</button>
+        <div class="user-menu" style="display: none;">
+          <div class="user-avatar"></div>
+          <div class="dropdown-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#downloads">Mes téléchargements</a>
+            <a href="dashboard.html#subscription">Mon abonnement</a>
+            <a class="btn-logout" style="color: var(--danger-color); cursor: pointer;">Déconnexion</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="navbar-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" style="padding: 60px 0; text-align: center;">
+    <div class="container">
+      <h1 class="hero-title">Mon Dashboard</h1>
+      <p class="hero-subtitle">
+        Gérez votre compte et vos téléchargements
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD CONTENT ==================== -->
+  <section class="section products" style="padding: 40px 0;">
+    <div class="container">
+      <div class="dashboard-container">
+        <!-- Sidebar menu -->
+        <div class="sidebar">
+          <ul class="sidebar-menu">
+            <li><a href="#profile" class="active" data-section="#profile"><i class="fas fa-user"></i> Mon Profil</a></li>
+            <li><a href="#downloads" data-section="#downloads"><i class="fas fa-download"></i> Mes Téléchargements</a></li>
+            <li><a href="#subscription" data-section="#subscription"><i class="fas fa-credit-card"></i> Mon Abonnement</a></li>
+            <li><a href="#wishlist" data-section="#wishlist">❤️ Mes Favoris</a></li>
+            <li><a href="#settings" data-section="#settings">⚙️ Paramètres</a></li>
+          </ul>
+        </div>
+
+        <!-- Main dashboard content -->
+        <div class="dashboard-content">
+          <!-- Profile Section -->
+          <div id="profile" class="dashboard-section active">
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 30px; color: var(--dark-color);">
+              Mon Profil
+            </h2>
+
+            <div style="background-color: var(--light-color); padding: 30px; border-radius: var(--border-radius); margin-bottom: 30px;">
+              <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                <div id="profile-avatar" style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; margin-right: 20px;"></div>
+                <div>
+                  <h3 id="profile-username" style="font-size: 20px; font-weight: 700; color: var(--dark-color); margin-bottom: 5px;"></h3>
+                  <p id="profile-email" style="color: var(--text-light); font-size: 14px;"></p>
+                  <p id="profile-joined" style="color: var(--text-light); font-size: 12px; margin-top: 5px;"></p>
+                </div>
+              </div>
+
+              <div style="border-top: 1px solid #e0e0e0; padding-top: 20px;">
+                <h4 style="font-weight: 600; margin-bottom: 15px;">Statistiques</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                  <div style="background-color: white; padding: 15px; border-radius: 6px; text-align: center;">
+                    <div style="font-size: 24px; color: var(--primary-color); font-weight: 700;" id="stat-downloads">0</div>
+                    <div style="font-size: 12px; color: var(--text-light); margin-top: 5px;">Téléchargements</div>
+                  </div>
+                  <div style="background-color: white; padding: 15px; border-radius: 6px; text-align: center;">
+                    <div style="font-size: 24px; color: var(--secondary-color); font-weight: 700;" id="stat-purchases">0</div>
+                    <div style="font-size: 12px; color: var(--text-light); margin-top: 5px;">Achats</div>
+                  </div>
+                  <div style="background-color: white; padding: 15px; border-radius: 6px; text-align: center;">
+                    <div style="font-size: 24px; color: var(--success-color); font-weight: 700;" id="stat-spent">0 CFA</div>
+                    <div style="font-size: 12px; color: var(--text-light); margin-top: 5px;">Dépensé</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="showNotification('Modification du profil à venir', 'info')">
+              Modifier le profil
+            </button>
+          </div>
+
+          <!-- Downloads Section -->
+          <div id="downloads" class="dashboard-section">
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 30px; color: var(--dark-color);">
+              Mes Téléchargements
+            </h2>
+
+            <ul class="downloads-list" style="list-style: none; padding: 0;">
+              <!-- Items will be populated by JavaScript -->
+            </ul>
+          </div>
+
+          <!-- Subscription Section -->
+          <div id="subscription" class="dashboard-section">
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 30px; color: var(--dark-color);">
+              Mon Abonnement
+            </h2>
+
+            <div id="subscription-status" style="background-color: var(--light-color); padding: 30px; border-radius: var(--border-radius); text-align: center;">
+              <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-user-circle" style="font-size: 48px;"></i></div>
+              <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--dark-color);">
+                Aucun abonnement actif
+              </h3>
+              <p style="color: var(--text-light); margin-bottom: 20px;">
+                Passez à Premium pour débloquer des avantages exclusifs
+              </p>
+              <button class="btn-primary" onclick="window.location.href='abonnement.html'">
+                Découvrir les plans
+              </button>
+            </div>
+
+            <div id="subscription-details" style="display: none; margin-top: 30px;">
+              <div style="background-color: white; border: 2px solid var(--primary-color); padding: 30px; border-radius: var(--border-radius);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                  <div>
+                    <h3 id="sub-plan-name" style="font-size: 20px; font-weight: 700; color: var(--dark-color); margin-bottom: 5px;"></h3>
+                    <p id="sub-start-date" style="color: var(--text-light); font-size: 14px;"></p>
+                  </div>
+                  <div style="text-align: right;">
+                    <div id="sub-price" style="font-size: 24px; font-weight: 700; color: var(--primary-color);"></div>
+                    <p style="color: var(--text-light); font-size: 12px;">par mois</p>
+                  </div>
+                </div>
+                <div style="border-top: 1px solid #e0e0e0; padding-top: 20px;">
+                  <button class="btn-outline" onclick="showNotification('Modification d\'abonnement à venir', 'info')">Modifier l\'abonnement</button>
+                  <button class="btn-outline" style="margin-left: 10px; border-color: var(--danger-color); color: var(--danger-color);" onclick="if(confirm('Êtes-vous sûr? Votre abonnement sera annulé.')) { showNotification('Abonnement annulé', 'success'); userManager.currentUser.subscription = null; localStorage.setItem('currentUser', JSON.stringify(userManager.currentUser)); location.reload(); }">
+                    Annuler l'abonnement
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wishlist Section -->
+          <div id="wishlist" class="dashboard-section">
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 30px; color: var(--dark-color);">
+              Mes Favoris
+            </h2>
+
+            <div style="background-color: var(--light-color); padding: 40px; border-radius: var(--border-radius); text-align: center;">
+              <div style="font-size: 48px; margin-bottom: 15px;">❤️</div>
+              <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--dark-color);">
+                Aucun favori pour l'instant
+              </h3>
+              <p style="color: var(--text-light); margin-bottom: 20px;">
+                Commencez à ajouter vos produits préférés à votre liste de favoris
+              </p>
+              <button class="btn-primary" onclick="window.location.href='products.html'">
+                Voir les produits
+              </button>
+            </div>
+          </div>
+
+          <!-- Settings Section -->
+          <div id="settings" class="dashboard-section">
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 30px; color: var(--dark-color);">
+              Paramètres
+            </h2>
+
+            <div style="background-color: var(--light-color); padding: 30px; border-radius: var(--border-radius);">
+              <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #ddd;">
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--dark-color);">
+                  Email & Sécurité
+                </h3>
+                <button class="btn-primary btn-sm" onclick="showNotification('Modification du mot de passe à venir - Cette fonctionnalité sera disponible bientôt', 'info')">
+                  Changer le mot de passe
+                </button>
+              </div>
+
+              <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #ddd;">
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--dark-color);">
+                  Notifications
+                </h3>
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                  <input type="checkbox" id="notify-news" checked style="width: 20px; height: 20px; margin-right: 10px;">
+                  <label for="notify-news" style="cursor: pointer;">Recevoir les actualités et offres spéciales</label>
+                </div>
+                <div style="display: flex; align-items: center;">
+                  <input type="checkbox" id="notify-updates" checked style="width: 20px; height: 20px; margin-right: 10px;">
+                  <label for="notify-updates" style="cursor: pointer;">Recevoir les mises à jour de mes produits</label>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #ddd;">
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--dark-color);">
+                  Données & Confidentialité
+                </h3>
+                <button class="btn-outline btn-sm" onclick="showNotification('Téléchargement de vos données à venir', 'info')">
+                  Télécharger mes données
+                </button>
+              </div>
+
+              <div>
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--danger-color);">
+                  Zone Dangereuse
+                </h3>
+                <button class="btn-outline btn-sm" style="border-color: var(--danger-color); color: var(--danger-color);" onclick="if(confirm('Êtes-vous sûr? Cette action est irréversible.')) { showNotification('Compte supprimé avec succès', 'success'); userManager.logout(); updateAuthUI(); setTimeout(() => window.location.href='index.html', 1500); }">
+                  Supprimer mon compte
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À Propos</h3>
+          <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">
+            NDMARK est votre marketplace de confiance pour les produits numériques de qualité.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Produits</h3>
+          <ul>
+            <li><a href="products.html?category=wordpress">WordPress</a></li>
+            <li><a href="products.html?category=html">Templates HTML</a></li>
+            <li><a href="products.html?category=react">React</a></li>
+            <li><a href="products.html?category=graphics">Graphics</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="products.html">Produits</a></li>
+            <li><a href="abonnement.html">Abonnements</a></li>
+            <li><a href="about.html">À propos</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 14px; margin-bottom: 15px; color: #a0aec0;">
+            Recevez nos meilleures offres
+          </p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Votre email" required>
+            <button>S'abonner</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NDMARK. Tous droits réservés.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PANIER ==================== -->
+  <div class="modal cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Mon Panier</h2>
+        <button class="modal-close">✕</button>
+      </div>
+
+      <div class="cart-empty">
+        <div class="cart-empty-icon"><i class="fas fa-shopping-cart"></i></div>
+        <p>Votre panier est vide</p>
+      </div>
+
+      <ul class="cart-items-list" style="display: none;"></ul>
+
+      <div class="cart-total" style="display: none;">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-price">0 CFA</span>
+      </div>
+
+      <div class="modal-footer" style="display: none;">
+        <button class="btn-outline">Continuer vos achats</button>
+        <button class="btn-primary btn-checkout">Passer la commande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL AUTHENTIFICATION ==================== -->
+  <div class="modal auth-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Se connecter</h2>
+        <button class="modal-close">✕</button>
+      </div>
+      <form class="auth-form"></form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // Vérifier si l'utilisateur est connecté
+    window.addEventListener('load', () => {
+      if (!userManager.isLoggedIn()) {
+        // Redirection vers la page de connexion au lieu d'une alerte
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Mettre à jour l'interface avec les données de l'utilisateur
+      const user = userManager.currentUser;
+      const firstLetter = user.username.charAt(0).toUpperCase();
+
+      document.getElementById('profile-avatar').textContent = firstLetter;
+      document.getElementById('profile-username').textContent = user.username;
+      document.getElementById('profile-email').textContent = user.email;
+      document.getElementById('profile-joined').textContent = `Membre depuis ${new Date(user.createdAt).toLocaleDateString('fr-FR')}`;
+
+      // Statistiques
+      document.getElementById('stat-downloads').textContent = (user.downloads || []).length;
+      document.getElementById('stat-purchases').textContent = (user.downloads || []).length;
+      document.getElementById('stat-spent').textContent = ((user.downloads || []).length * 5000) + ' CFA';
+
+      // Abonnement
+      if (user.subscription) {
+        document.getElementById('subscription-status').style.display = 'none';
+        document.getElementById('subscription-details').style.display = 'block';
+        document.getElementById('sub-plan-name').textContent = user.subscription.plan;
+        document.getElementById('sub-price').textContent = user.subscription.price + ' CFA';
+        document.getElementById('sub-start-date').textContent = `Depuis le ${new Date(user.subscription.startDate).toLocaleDateString('fr-FR')}`;
+      }
+
+      // Charger les téléchargements
+      updateDownloadsSection();
+
+      // Initialiser le dashboard
+      initDashboard();
+    });
+  </script>
+</body>
+</html>

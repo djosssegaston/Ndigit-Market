@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plans d'Abonnement - NDMARK</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        ND<span>MARK</span>
+      </div>
+
+      <ul class="navbar-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="abonnement.html">Abonnements</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="navbar-menu-auth">
+          <button class="btn-cart-mobile" style="background-color: transparent; color: var(--primary-color); width: 100%; text-align: left; padding: 12px 20px;">
+            <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+          </button>
+        </li>
+        <li class="navbar-menu-auth">
+          <a href="login.html" class="btn-login-mobile" style="display: block; padding: 12px 20px; background: var(--primary-color); color: white; border-radius: 8px; text-align: center; font-weight: 600;">Se connecter</a>
+        </li>
+      </ul>
+
+      <div class="navbar-auth">
+        <button class="btn-cart" style="background-color: transparent; color: var(--primary-color); position: relative;">
+          <i class="fas fa-shopping-cart"></i> Panier (<span class="cart-count">0</span>)
+        </button>
+        <a href="login.html" class="btn-login btn-primary">Se connecter</a>
+        <div class="user-menu" style="display: none;">
+          <div class="user-avatar"></div>
+          <div class="dropdown-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#downloads">Mes téléchargements</a>
+            <a href="dashboard.html#subscription">Mon abonnement</a>
+            <a class="btn-logout" style="color: var(--danger-color); cursor: pointer;">Déconnexion</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="navbar-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" style="padding: 60px 0; text-align: center;">
+    <div class="container">
+      <h1 class="hero-title">Plans d'Abonnement</h1>
+      <p class="hero-subtitle">
+        Choisissez le plan qui convient le mieux à vos besoins
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING SECTION ==================== -->
+  <section class="section pricing" style="background-color: white;">
+    <div class="container">
+      <h2 class="section-title">Nos Plans</h2>
+      <p class="section-subtitle">
+        Des prix abordables avec des fonctionnalités exceptionnelles
+      </p>
+
+      <div class="pricing-cards"></div>
+
+      <!-- Tableau de comparaison -->
+      <div style="margin-top: 60px;">
+        <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 40px; text-align: center;">
+          Comparaison des Plans
+        </h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background-color: var(--light-color); border-bottom: 2px solid var(--primary-color);">
+                <th style="padding: 15px; font-weight: 700;">Fonctionnalité</th>
+                <th style="padding: 15px; text-align: center; color: var(--primary-color); font-weight: 700;">Basic</th>
+                <th style="padding: 15px; text-align: center; color: var(--primary-color); font-weight: 700;">Pro</th>
+                <th style="padding: 15px; text-align: center; color: var(--secondary-color); font-weight: 700;">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px;">Téléchargements/mois</td>
+                <td style="padding: 15px; text-align: center;">5</td>
+                <td style="padding: 15px; text-align: center;">∞</td>
+                <td style="padding: 15px; text-align: center;">∞</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px;">Support</td>
+                <td style="padding: 15px; text-align: center;">Email</td>
+                <td style="padding: 15px; text-align: center;">Prioritaire</td>
+                <td style="padding: 15px; text-align: center;">Direct</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px;">Licence</td>
+                <td style="padding: 15px; text-align: center;">Personnelle</td>
+                <td style="padding: 15px; text-align: center;">Commerciale</td>
+                <td style="padding: 15px; text-align: center;">Commerciale +</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px;">Accès API</td>
+                <td style="padding: 15px; text-align: center;">✕</td>
+                <td style="padding: 15px; text-align: center;">✕</td>
+                <td style="padding: 15px; text-align: center;">✓</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px;">Consultations privées</td>
+                <td style="padding: 15px; text-align: center;">✕</td>
+                <td style="padding: 15px; text-align: center;">✓</td>
+                <td style="padding: 15px; text-align: center;">✓</td>
+              </tr>
+              <tr>
+                <td style="padding: 15px;">Manager dédié</td>
+                <td style="padding: 15px; text-align: center;">✕</td>
+                <td style="padding: 15px; text-align: center;">✕</td>
+                <td style="padding: 15px; text-align: center;">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-top: 60px;">
+        <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 40px; text-align: center;">
+          Questions Fréquentes
+        </h3>
+        <div style="background-color: var(--light-color); padding: 40px; border-radius: var(--border-radius);">
+          <div style="margin-bottom: 30px;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--primary-color);">
+              ❓ Puis-je changer de plan à tout moment?
+            </h4>
+            <p style="color: var(--text-light); font-size: 14px;">
+              Oui, vous pouvez mettre à niveau ou rétrograder votre plan à tout moment. Les changements prendront effet immédiatement.
+            </p>
+          </div>
+
+          <div style="margin-bottom: 30px;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--primary-color);">
+              ❓ Y a-t-il une période d'essai gratuite?
+            </h4>
+            <p style="color: var(--text-light); font-size: 14px;">
+              Oui! Les utilisateurs nouveaux bénéficient de 7 jours gratuits avec le plan Pro complet.
+            </p>
+          </div>
+
+          <div style="margin-bottom: 30px;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--primary-color);">
+              ❓ Que se passe-t-il après mon abonnement?
+            </h4>
+            <p style="color: var(--text-light); font-size: 14px;">
+              Votre abonnement se renouvelle automatiquement chaque mois. Vous pouvez l'annuler à tout moment sans frais.
+            </p>
+          </div>
+
+          <div>
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--primary-color);">
+              ❓ Puis-je obtenir une facture?
+            </h4>
+            <p style="color: var(--text-light); font-size: 14px;">
+              Bien sûr! Vous recevrez une facture automatiquement après chaque paiement. Vous pouvez la télécharger depuis votre dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white; text-align: center;">
+    <div class="container">
+      <h2 class="section-title" style="color: white;">Prêt à amplifier votre productivité?</h2>
+      <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8); margin-bottom: 30px;">
+        Rejoignez des milliers d'utilisateurs Premium
+      </p>
+      <button class="btn-hero-primary">
+        Démarrer maintenant
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À Propos</h3>
+          <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">
+            NDMARK est votre marketplace de confiance pour les produits numériques de qualité.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Produits</h3>
+          <ul>
+            <li><a href="products.html?category=wordpress">WordPress</a></li>
+            <li><a href="products.html?category=html">Templates HTML</a></li>
+            <li><a href="products.html?category=react">React</a></li>
+            <li><a href="products.html?category=graphics">Graphics</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="products.html">Produits</a></li>
+            <li><a href="abonnement.html">Abonnements</a></li>
+            <li><a href="about.html">À propos</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 14px; margin-bottom: 15px; color: #a0aec0;">
+            Recevez nos meilleures offres
+          </p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Votre email" required>
+            <button>S'abonner</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NDMARK. Tous droits réservés.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PANIER ==================== -->
+  <div class="modal cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Mon Panier</h2>
+        <button class="modal-close">✕</button>
+      </div>
+
+      <div class="cart-empty">
+        <div class="cart-empty-icon"><i class="fas fa-shopping-cart"></i></div>
+        <p>Votre panier est vide</p>
+      </div>
+
+      <ul class="cart-items-list" style="display: none;"></ul>
+
+      <div class="cart-total" style="display: none;">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-price">0 CFA</span>
+      </div>
+
+      <div class="modal-footer" style="display: none;">
+        <button class="btn-outline">Continuer vos achats</button>
+        <button class="btn-primary btn-checkout">Passer la commande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL AUTHENTIFICATION ==================== -->
+  <div class="modal auth-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Se connecter</h2>
+        <button class="modal-close">✕</button>
+      </div>
+      <form class="auth-form"></form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
